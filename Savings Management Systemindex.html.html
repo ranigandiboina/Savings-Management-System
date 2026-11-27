@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NidhiVault — Smart Indian Savings & Wealth OS</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            saffron: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- =====================================================================
+       TOAST NOTIFICATION CONTAINER
+       ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       1. AUTHENTICATION VIEW (LOGIN & REGISTER)
+       ===================================================================== -->
+  <div id="auth-view" class="min-h-screen flex flex-col lg:flex-row bg-white">
+    <!-- Left Promotional / Visual Panel -->
+    <div class="lg:w-5/12 bg-slate-900 text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+      <!-- Decorative Gradient Blobs -->
+      <div class="absolute -top-24 -left-24 w-80 h-80 bg-brand-700/35 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-10 -right-20 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Brand Logo -->
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg shadow-brand-600/30 border border-brand-400/30">
+          <i data-lucide="indian-rupee" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <span class="font-display text-xl font-extrabold tracking-tight text-white">NidhiVault</span>
+          <span class="block text-xs text-amber-300 font-medium">Smart Indian Savings & Wealth OS</span>
+        </div>
+      </div>
+
+      <!-- Value Proposition -->
+      <div class="relative z-10 my-12 lg:my-0">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/15 border border-brand-400/25 text-brand-300 text-xs font-medium mb-6">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>UPI AutoPay & 80C Tax-Saver Ready</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+          Grow your family's wealth, one smart rupee at a time.
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+          Organize dedicated goal buckets for your Bengaluru home downpayment, Diwali travel, PPF/Sukanya Samriddhi corpus, and emergency reserves with automated UPI sweeps.
+        </p>
+
+        <!-- Feature Highlights Card -->
+        <div class="bg-slate-800/75 backdrop-blur-md border border-slate-700/80 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+              <i data-lucide="target" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-white">Goal-Based Indian Buckets</p>
+              <p class="text-xs text-slate-400">Emergency corpus, Home Downpayment, 80C Tax Saver & EV Fund</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-white">7.1% PPF & 12% SIP Wealth Forecaster</p>
+              <p class="text-xs text-slate-400">Interactive lakh/crore compounding & 50/30/20 salary planner</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Note -->
+      <div class="relative z-10 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-5">
+        <span>RBI-Compliant Data Standards</span>
+        <span>Made for India • INR ₹</span>
+      </div>
+    </div>
+
+    <!-- Right Auth Form Panel -->
+    <div class="lg:w-7/12 flex items-center justify-center p-6 sm:p-12 bg-slate-50">
+      <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-100 p-7 sm:p-10">
+        <!-- Form Tabs -->
+        <div class="flex p-1 bg-slate-100 rounded-xl mb-7">
+          <button type="button" id="tab-login" onclick="switchAuthMode('login')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all">
+            Sign In
+          </button>
+          <button type="button" id="tab-register" onclick="switchAuthMode('register')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition-all">
+            Create Account
+          </button>
+        </div>
+
+        <!-- Heading -->
+        <div class="mb-6">
+          <h2 id="auth-heading" class="font-display text-2xl font-bold text-slate-900">Namaste, welcome back</h2>
+          <p id="auth-subtext" class="text-sm text-slate-500 mt-1">Sign in to manage your NidhiVault buckets and SIP goals.</p>
+        </div>
+
+        <!-- Instant Demo Login Banner -->
+        <div class="mb-6 p-3.5 rounded-2xl bg-brand-50 border border-brand-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-brand-700 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-300"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-brand-900">Instant Demo Access</p>
+              <p class="text-[11px] text-brand-700">Pre-loaded with ₹8.85L across 6 goals</p>
+            </div>
+          </div>
+          <button type="button" onclick="handleDemoLogin()" class="px-4 py-2 bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold rounded-xl shadow-sm transition-all shrink-0">
+            Login as Aarav Sharma
+          </button>
+        </div>
+
+        <!-- Auth Form -->
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div id="register-name-group" class="hidden">
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Full Name</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+              <input type="text" id="auth-name" placeholder="Ananya Deshmukh" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent" />
+            </div>
+          </div>
+
+          <div id="register-phone-group" class="hidden">
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Indian Mobile Number</label>
+            <div class="relative">
+              <i data-lucide="smartphone" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+              <input type="tel" id="auth-phone" placeholder="+91 98765 43210" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Email Address</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+              <input type="email" id="auth-email" required value="aarav.sharma@nidhivault.in" placeholder="aarav.sharma@nidhivault.in" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Password / MPIN</label>
+              <span class="text-xs text-brand-700 font-medium">Min. 6 characters</span>
+            </div>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+              <input type="password" id="auth-password" required value="••••••••" placeholder="••••••••" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent" />
+            </div>
+          </div>
+
+          <div id="register-city-group" class="hidden">
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">City</label>
+            <select id="auth-city" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <option value="Bengaluru">Bengaluru, Karnataka</option>
+              <option value="Mumbai">Mumbai, Maharashtra</option>
+              <option value="Hyderabad">Hyderabad, Telangana</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Pune">Pune, Maharashtra</option>
+              <option value="Chennai">Chennai, Tamil Nadu</option>
+            </select>
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mt-2">
+            <span>Sign In to NidhiVault</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. AUTHENTICATED APPLICATION SHELL
+       ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex bg-slate-50">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Collapsible Left Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-slate-900 text-slate-300 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+      <!-- Brand Header -->
+      <div class="px-6 py-5 flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-md">
+            <i data-lucide="indian-rupee" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-display text-lg font-extrabold text-white tracking-tight">NidhiVault</span>
+            <span class="block text-[10px] uppercase tracking-widest text-amber-400 font-semibold">India Wealth OS</span>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Total Savings Mini Summary Pill -->
+      <div class="mx-4 mt-5 p-4 rounded-2xl bg-slate-800/85 border border-slate-700/80">
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+          <span>Net Savings Corpus</span>
+          <span class="text-amber-400 font-semibold flex items-center gap-0.5">
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> 7.4% Blended
+          </span>
+        </div>
+        <div id="sidebar-total-balance" class="font-display text-xl font-extrabold text-white tracking-tight">₹0</div>
+        <p id="sidebar-lakh-badge" class="text-[11px] text-brand-400 font-medium mt-0.5">₹0.00 Lakhs</p>
+      </div>
+
+      <!-- Navigation Menu Links -->
+      <nav class="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto">
+        <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Core Menu</p>
+
+        <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all bg-brand-700 text-white shadow-sm">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Dashboard Overview</span>
+        </button>
+
+        <button onclick="navigateTo('goals')" data-nav="goals" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+          <i data-lucide="target" class="w-4 h-4"></i>
+          <span>Savings Goals & Buckets</span>
+        </button>
+
+        <button onclick="navigateTo('transactions')" data-nav="transactions" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+          <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+          <span>Transactions & UPI Ledger</span>
+        </button>
+
+        <p class="px-3 pt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Automation & Insights</p>
+
+        <button onclick="navigateTo('automation')" data-nav="automation" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span>Auto-Rules & SIP Planner</span>
+        </button>
+
+        <button onclick="navigateTo('reports')" data-nav="reports" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          <span>Reports & 80C Statements</span>
+        </button>
+
+        <button onclick="navigateTo('settings')" data-nav="settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span>Profile & KYC Settings</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer / Logout -->
+      <div class="p-4 border-t border-slate-800">
+        <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-slate-800 hover:bg-rose-600/20 text-slate-300 hover:text-rose-400 border border-slate-700 hover:border-rose-500/30 text-sm font-semibold transition-all">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 id="page-title" class="font-display text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Dashboard Overview</h1>
+            <p id="page-subtitle" class="text-xs text-slate-500 hidden sm:block">Real-time snapshot of your INR savings buckets, UPI sweeps, and FD/PPF returns</p>
+          </div>
+        </div>
+
+        <!-- Quick Actions & User Profile -->
+        <div class="flex items-center gap-2.5 sm:gap-4">
+          <button onclick="openTransactionModal('Deposit')" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-brand-600/20 transition-all">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Quick Deposit</span>
+          </button>
+
+          <button onclick="openGoalModal()" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 text-sm font-semibold transition-all">
+            <i data-lucide="target" class="w-4 h-4 text-amber-600"></i>
+            <span>New Goal</span>
+          </button>
+
+          <!-- User Profile Chip -->
+          <div onclick="navigateTo('settings')" class="flex items-center gap-2.5 pl-2 sm:pl-3 border-l border-slate-200 cursor-pointer group">
+            <div id="header-avatar" class="w-9 h-9 rounded-full bg-slate-900 text-amber-300 font-bold text-xs flex items-center justify-center group-hover:ring-2 group-hover:ring-brand-600 transition-all">
+              AS
+            </div>
+            <div class="hidden md:block text-left">
+              <p id="header-user-name" class="text-xs font-bold text-slate-900 leading-tight">Aarav Sharma</p>
+              <p id="header-user-tier" class="text-[11px] text-slate-500">Bengaluru • KYC Verified</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic View Workspace -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- ===============================================================
+             PAGE 1: DASHBOARD OVERVIEW
+             =============================================================== -->
+        <section id="view-dashboard" class="page-section space-y-6">
+          <!-- KPI Summary Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
+            <!-- KPI 1: Total Savings Balance -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Savings Balance</span>
+                <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center">
+                  <i data-lucide="wallet" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div id="kpi-total-savings" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">₹0</div>
+              <div class="mt-2 flex items-center gap-1.5 text-xs">
+                <span id="kpi-lakh-subtext" class="inline-flex items-center gap-0.5 font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                  ₹0.00 Lakhs
+                </span>
+                <span class="text-slate-400">across 6 buckets</span>
+              </div>
+            </div>
+
+            <!-- KPI 2: Monthly Savings Rate -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Monthly Savings Rate</span>
+                <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                  <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div id="kpi-savings-rate" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">38.2%</div>
+              <div class="mt-2 flex items-center gap-1.5 text-xs">
+                <span id="kpi-monthly-saved-amt" class="font-semibold text-sky-700">₹55,500</span>
+                <span class="text-slate-400">of ₹1,45,000 salary</span>
+              </div>
+            </div>
+
+            <!-- KPI 3: Active Savings Goals -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Savings Goals</span>
+                <div class="w-10 h-10 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
+                  <i data-lucide="target" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div id="kpi-active-goals" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">0 Buckets</div>
+              <div class="mt-2 flex items-center gap-1.5 text-xs">
+                <span id="kpi-overall-progress" class="font-semibold text-violet-700">0%</span>
+                <span class="text-slate-400">combined corpus funded</span>
+              </div>
+            </div>
+
+            <!-- KPI 4: Annual Yield / FD & PPF Interest -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Annual Yield / FD & PPF</span>
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <div id="kpi-interest-earned" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">₹0</div>
+              <div class="mt-2 flex items-center gap-1.5 text-xs">
+                <span class="inline-flex items-center gap-0.5 font-semibold text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-full">
+                  7.1% PPF • 7.4% FD
+                </span>
+                <span class="text-slate-400">tax-efficient yield</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Trend Chart: Monthly Savings vs Expenses (Apr to Nov) -->
+            <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                  <h2 class="font-display text-base font-bold text-slate-900">Monthly Savings vs. Household Expenses (FY 2026-27)</h2>
+                  <p class="text-xs text-slate-500">Apr to Nov cashflow retention & monthly SIP/FD additions in ₹</p>
+                </div>
+                <div class="flex items-center gap-3 text-xs font-medium">
+                  <span class="flex items-center gap-1.5 text-slate-600">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span> Net Savings
+                  </span>
+                  <span class="flex items-center gap-1.5 text-slate-600">
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span> Expenses
+                  </span>
+                </div>
+              </div>
+              <div class="relative h-72 w-full">
+                <canvas id="savingsTrendChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Allocation Doughnut Chart -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+              <div>
+                <h2 class="font-display text-base font-bold text-slate-900">Savings Bucket Allocation</h2>
+                <p class="text-xs text-slate-500 mb-4">Distribution across your INR goals</p>
+              </div>
+              <div class="relative h-52 w-full flex items-center justify-center">
+                <canvas id="allocationChart"></canvas>
+              </div>
+              <div id="allocation-legend" class="mt-4 space-y-1.5 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Priority Goals Progress & Recent Transactions -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Priority Goals Snapshot -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <h2 class="font-display text-base font-bold text-slate-900">Priority Savings Goals</h2>
+                  <p class="text-xs text-slate-500">Top funded goals & instant UPI top-up</p>
+                </div>
+                <button onclick="navigateTo('goals')" class="text-xs font-semibold text-brand-700 hover:text-brand-800 flex items-center gap-1">
+                  <span>View All</span>
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div id="dashboard-goals-list" class="space-y-3.5"></div>
+            </div>
+
+            <!-- Recent Transactions Table -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <h2 class="font-display text-base font-bold text-slate-900">Recent Ledger Activity</h2>
+                  <p class="text-xs text-slate-500">Latest UPI AutoPay, NEFT transfers & salary sweeps</p>
+                </div>
+                <button onclick="navigateTo('transactions')" class="text-xs font-semibold text-brand-700 hover:text-brand-800 flex items-center gap-1">
+                  <span>Full Ledger</span>
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-100 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      <th class="pb-3">Description / Bucket</th>
+                      <th class="pb-3">Mode</th>
+                      <th class="pb-3">Date</th>
+                      <th class="pb-3 text-right">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-recent-tx" class="divide-y divide-slate-100 text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 2: SAVINGS GOALS & BUCKETS
+             =============================================================== -->
+        <section id="view-goals" class="page-section hidden space-y-6">
+          <!-- Header Banner & Create Action -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display text-lg font-bold text-slate-900">Savings Goals & Dedicated Buckets</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Plan for home ownership, family milestones, EV upgrades, and Section 80C tax savings.</p>
+            </div>
+            <button onclick="openGoalModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition-all shrink-0">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Create New Goal</span>
+            </button>
+          </div>
+
+          <!-- Goals Summary Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Total Saved Across Buckets</p>
+              <p id="goals-summary-saved" class="font-display text-2xl font-extrabold text-slate-900 mt-1">₹0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Combined Target Corpus</p>
+              <p id="goals-summary-target" class="font-display text-2xl font-extrabold text-slate-900 mt-1">₹0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+              <p class="text-xs font-semibold text-slate-500 uppercase">Balance Needed for Targets</p>
+              <p id="goals-summary-remaining" class="font-display text-2xl font-extrabold text-brand-700 mt-1">₹0</p>
+            </div>
+          </div>
+
+          <!-- Goals Cards Grid -->
+          <div id="goals-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 3: TRANSACTIONS & UPI LEDGER
+             =============================================================== -->
+        <section id="view-transactions" class="page-section hidden space-y-6">
+          <!-- Controls & Filter Bar -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 class="font-display text-lg font-bold text-slate-900">Complete Savings & UPI Ledger</h2>
+                <p class="text-xs text-slate-500">Audit every UPI AutoPay, NEFT transfer, IMPS deposit, and bucket rebalance</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="openTransactionModal('Deposit')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  <span>Record Transaction</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                <input type="text" id="tx-search" oninput="renderTransactionsTable()" placeholder="Search UPI ref, note or bank..." class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+              </div>
+
+              <select id="tx-filter-type" onchange="renderTransactionsTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <option value="ALL">All Transaction Types</option>
+                <option value="Deposit">Deposits (+)</option>
+                <option value="Withdrawal">Withdrawals (-)</option>
+                <option value="Transfer">Bucket Transfers</option>
+              </select>
+
+              <select id="tx-filter-goal" onchange="renderTransactionsTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <option value="ALL">All Savings Buckets</option>
+              </select>
+
+              <select id="tx-filter-mode" onchange="renderTransactionsTable()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+                <option value="ALL">All Payment Modes</option>
+                <option value="UPI">UPI / UPI AutoPay</option>
+                <option value="NEFT">NEFT / RTGS</option>
+                <option value="Auto-Sweep">Auto-Sweep</option>
+                <option value="IMPS">IMPS</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ledger Data Table -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-3.5 px-6">Date</th>
+                    <th class="py-3.5 px-6">Description / Reference</th>
+                    <th class="py-3.5 px-6">Savings Bucket</th>
+                    <th class="py-3.5 px-6">Payment Mode</th>
+                    <th class="py-3.5 px-6">Type</th>
+                    <th class="py-3.5 px-6 text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="full-transactions-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+            <div id="tx-empty-state" class="hidden py-12 text-center">
+              <i data-lucide="inbox" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
+              <p class="text-sm font-semibold text-slate-700">No matching transactions found</p>
+              <p class="text-xs text-slate-400">Try adjusting your search query or filter criteria.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 4: AUTOMATED RULES & FINANCIAL PLANNER
+             =============================================================== -->
+        <section id="view-automation" class="page-section hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Automated Savings Rules & 50/30/20 Salary Allocator -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 class="font-display text-base font-bold text-slate-900">Smart Indian Auto-Save Rules</h2>
+                    <p class="text-xs text-slate-500">Automated UPI & bank sweeps that grow your corpus</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">Active</span>
+                </div>
+
+                <div id="automation-rules-list" class="space-y-3"></div>
+
+                <button onclick="executeAutomatedRulesNow()" class="mt-5 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all">
+                  <i data-lucide="play" class="w-4 h-4 text-amber-400"></i>
+                  <span>Run All Enabled Rules Now</span>
+                </button>
+              </div>
+
+              <!-- 50/30/20 Indian Salary Allocator -->
+              <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+                <h2 class="font-display text-base font-bold text-slate-900">50/30/20 Indian Salary Allocator</h2>
+                <p class="text-xs text-slate-500 mb-4">Enter monthly in-hand salary (post-TDS/PF) to plan optimal SIPs</p>
+
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Monthly In-Hand Salary (₹)</label>
+                <input type="number" id="planner-income-input" value="145000" min="0" step="1000" oninput="updateBudgetPlanner()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-600 mb-5" />
+
+                <div class="space-y-3">
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">50% Household Needs</p>
+                      <p class="text-[11px] text-slate-500">Rent/Home EMI, groceries, school fees, utilities</p>
+                    </div>
+                    <span id="planner-needs" class="text-sm font-extrabold text-slate-900">₹72,500</span>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">30% Lifestyle & Family</p>
+                      <p class="text-[11px] text-slate-500">Dining out, Swiggy/Zomato, weekend trips, shopping</p>
+                    </div>
+                    <span id="planner-wants" class="text-sm font-extrabold text-slate-900">₹43,500</span>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-brand-900">20% Target Savings & SIPs</p>
+                      <p class="text-[11px] text-brand-700">PPF, Nifty 50 Index SIP & Emergency FD</p>
+                    </div>
+                    <span id="planner-savings" class="text-base font-extrabold text-brand-700">₹29,000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Interactive Compound Interest / SIP & RD Wealth Calculator -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                  <div>
+                    <h2 class="font-display text-base font-bold text-slate-900">SIP, PPF & RD Wealth Growth Calculator</h2>
+                    <p class="text-xs text-slate-500">Forecast long-term corpus in Lakhs & Crores</p>
+                  </div>
+                  <!-- Quick Preset Pills -->
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="applySimPreset(7.1)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold">
+                      PPF (7.1%)
+                    </button>
+                    <button type="button" onclick="applySimPreset(7.5)" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-semibold">
+                      Bank RD (7.5%)
+                    </button>
+                    <button type="button" onclick="applySimPreset(12.0)" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-semibold">
+                      Nifty SIP (12%)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Sliders Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6 bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span class="text-slate-600">Initial Lump Sum</span>
+                      <span id="sim-initial-label" class="text-slate-900 font-bold">₹2,00,000</span>
+                    </div>
+                    <input type="range" id="sim-initial" min="0" max="2500000" step="25000" value="200000" oninput="updateProjectionSimulator()" class="w-full accent-brand-700 cursor-pointer" />
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span class="text-slate-600">Monthly SIP / RD Deposit</span>
+                      <span id="sim-monthly-label" class="text-slate-900 font-bold">₹25,000</span>
+                    </div>
+                    <input type="range" id="sim-monthly" min="1000" max="150000" step="1000" value="25000" oninput="updateProjectionSimulator()" class="w-full accent-brand-700 cursor-pointer" />
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span class="text-slate-600">Expected Annual Return (%)</span>
+                      <span id="sim-rate-label" class="text-brand-700 font-bold">12.00%</span>
+                    </div>
+                    <input type="range" id="sim-rate" min="5" max="16" step="0.1" value="12.0" oninput="updateProjectionSimulator()" class="w-full accent-brand-700 cursor-pointer" />
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span class="text-slate-600">Investment Tenure (Years)</span>
+                      <span id="sim-years-label" class="text-slate-900 font-bold">15 Years</span>
+                    </div>
+                    <input type="range" id="sim-years" min="1" max="30" step="1" value="15" oninput="updateProjectionSimulator()" class="w-full accent-brand-700 cursor-pointer" />
+                  </div>
+                </div>
+
+                <!-- Projection Output Metrics -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                  <div class="p-3.5 rounded-xl bg-slate-900 text-white">
+                    <p class="text-[11px] text-slate-400 uppercase font-semibold">Estimated Maturity Corpus</p>
+                    <p id="sim-future-value" class="font-display text-lg sm:text-xl font-extrabold text-amber-400 mt-1">₹0</p>
+                    <p id="sim-future-lakh" class="text-[11px] text-brand-400 font-medium mt-0.5">₹0 Lakhs</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <p class="text-[11px] text-slate-500 uppercase font-semibold">Total Invested Amount</p>
+                    <p id="sim-total-principal" class="font-display text-base sm:text-lg font-bold text-slate-900 mt-1">₹0</p>
+                    <p id="sim-principal-lakh" class="text-[11px] text-slate-500 mt-0.5">₹0 Lakhs</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/80">
+                    <p class="text-[11px] text-emerald-800 uppercase font-semibold">Wealth Gained (Returns)</p>
+                    <p id="sim-total-interest" class="font-display text-base sm:text-lg font-bold text-emerald-800 mt-1">₹0</p>
+                    <p id="sim-interest-lakh" class="text-[11px] text-emerald-700 mt-0.5">₹0 Lakhs</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Projection Chart -->
+              <div class="relative h-64 w-full">
+                <canvas id="projectionChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 5: REPORTS & 80C STATEMENTS
+             =============================================================== -->
+        <section id="view-reports" class="page-section hidden space-y-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display text-lg font-bold text-slate-900">Financial Statements & Section 80C Tax Summary</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Download official INR transaction ledgers and track FY 2026-27 tax-saving deductions</p>
+            </div>
+            <button onclick="exportTransactionsCSV()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-all">
+              <i data-lucide="download" class="w-4 h-4 text-amber-400"></i>
+              <span>Download CSV (NidhiVault_Statement_INR.csv)</span>
+            </button>
+          </div>
+
+          <!-- Quarterly Summary & 80C Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase text-slate-400">Total Inflows</span>
+                <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                  <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <p id="report-total-deposits" class="font-display text-2xl font-extrabold text-slate-900">₹0</p>
+              <p class="text-xs text-slate-500 mt-1">All UPI & NEFT deposits</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase text-slate-400">Total Outflows</span>
+                <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <p id="report-total-withdrawals" class="font-display text-2xl font-extrabold text-slate-900">₹0</p>
+              <p class="text-xs text-slate-500 mt-1">Goal redemptions & payouts</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase text-slate-400">Net Retained Surplus</span>
+                <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <p id="report-net-flow" class="font-display text-2xl font-extrabold text-brand-700">₹0</p>
+              <p class="text-xs text-slate-500 mt-1">Net capital accumulated</p>
+            </div>
+
+            <!-- Section 80C Tracker Card -->
+            <div class="bg-amber-50/70 rounded-2xl p-6 border border-amber-200/80">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase text-amber-900">Section 80C Limit</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[10px] font-bold">FY 26-27</span>
+              </div>
+              <p id="report-80c-amount" class="font-display text-2xl font-extrabold text-amber-950">₹1,35,000</p>
+              <p class="text-xs text-amber-800 mt-1">of ₹1,50,000 max limit utilized (90%)</p>
+            </div>
+          </div>
+
+          <!-- Goal Progress Breakdown Table -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+            <h3 class="font-display text-base font-bold text-slate-900 mb-4">Goal Progress & Corpus Breakdown</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-3 px-4">Savings Goal / Bucket</th>
+                    <th class="py-3 px-4">Category</th>
+                    <th class="py-3 px-4">Target Date</th>
+                    <th class="py-3 px-4">Current Corpus</th>
+                    <th class="py-3 px-4">Target Corpus</th>
+                    <th class="py-3 px-4">Completion</th>
+                    <th class="py-3 px-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="report-buckets-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PAGE 6: PROFILE & KYC ACCOUNT SETTINGS
+             =============================================================== -->
+        <section id="view-settings" class="page-section hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Profile & Indian KYC Form -->
+            <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <div>
+                  <h2 class="font-display text-lg font-bold text-slate-900">Indian Profile, Bank & KYC Details</h2>
+                  <p class="text-xs text-slate-500">Manage your verified PAN, primary bank mandate, and monthly income settings</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                  <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600"></i> CKYC & PAN Verified
+                </span>
+              </div>
+
+              <form onsubmit="saveUserSettings(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Full Name</label>
+                    <input type="text" id="settings-name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Email Address</label>
+                    <input type="email" id="settings-email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Mobile Number</label>
+                    <input type="tel" id="settings-phone" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">City</label>
+                    <input type="text" id="settings-city" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Primary Linked Bank Account</label>
+                    <select id="settings-bank" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+                      <option value="HDFC Bank •••• 4821">HDFC Bank •••• 4821 (Primary UPI)</option>
+                      <option value="SBI Savings •••• 9104">State Bank of India •••• 9104</option>
+                      <option value="ICICI Bank •••• 3319">ICICI Bank •••• 3319</option>
+                      <option value="Axis Bank •••• 7742">Axis Bank •••• 7742</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Monthly In-Hand Salary (₹)</label>
+                    <input type="number" id="settings-income" min="0" step="1000" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-600" />
+                  </div>
+                </div>
+
+                <!-- Read-Only KYC Strip -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div>
+                    <span class="text-slate-500">Verified PAN:</span>
+                    <span class="font-bold text-slate-900 ml-1">ABCPS••••K</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-500">Default UPI ID:</span>
+                    <span class="font-bold text-brand-700 ml-1">aarav.sharma@okhdfcbank</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-500">Currency:</span>
+                    <span class="font-bold text-slate-900 ml-1">INR (₹)</span>
+                  </div>
+                </div>
+
+                <!-- Notification Toggles -->
+                <div class="pt-3 border-t border-slate-100 space-y-3">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Alerts & Notifications</p>
+                  <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 cursor-pointer">
+                    <span class="text-sm font-medium text-slate-700">UPI AutoPay Execution & Goal Milestone SMS/Email</span>
+                    <input type="checkbox" id="pref-milestones" checked class="w-4 h-4 accent-brand-700 rounded" />
+                  </label>
+                  <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 cursor-pointer">
+                    <span class="text-sm font-medium text-slate-700">Monthly Section 80C & PPF Interest Digest</span>
+                    <input type="checkbox" id="pref-digest" checked class="w-4 h-4 accent-brand-700 rounded" />
+                  </label>
+                </div>
+
+                <div class="pt-2">
+                  <button type="submit" class="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition-all">
+                    Save Profile Settings
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Workspace Reset Card -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                  <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display text-base font-bold text-slate-900">Demo Data & Workspace Reset</h3>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                  All your buckets, UPI transactions, and SIP plans are stored locally in your browser. Restore Aarav Sharma's default Indian dataset anytime.
+                </p>
+              </div>
+
+              <div class="pt-6 mt-6 border-t border-slate-100 space-y-3">
+                <button onclick="resetDemoData()" class="w-full py-3 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs sm:text-sm font-semibold transition-all">
+                  Reset Demo Data
+                </button>
+                <button onclick="handleLogout()" class="w-full py-3 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition-all">
+                  Sign Out of NidhiVault
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: CREATE / EDIT SAVINGS GOAL
+       ===================================================================== -->
+  <div id="goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between mb-5">
+        <h3 id="goal-modal-title" class="font-display text-lg font-bold text-slate-900">Create New Savings Goal</h3>
+        <button onclick="closeGoalModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="goal-form" onsubmit="saveGoalForm(event)" class="space-y-4">
+        <input type="hidden" id="goal-id" />
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Goal Title</label>
+          <input type="text" id="goal-title" required placeholder="e.g., Bengaluru Home Downpayment" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Target Corpus (₹)</label>
+            <input type="number" id="goal-target" required min="100" step="any" placeholder="500000" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Initial Deposit (₹)</label>
+            <input type="number" id="goal-current" required min="0" step="any" placeholder="50000" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Target Date</label>
+            <input type="date" id="goal-deadline" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Category Tag</label>
+            <select id="goal-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <option value="Emergency">Emergency</option>
+              <option value="Home">Home</option>
+              <option value="Travel">Travel</option>
+              <option value="Education">Education</option>
+              <option value="Vehicle">Vehicle</option>
+              <option value="Tax Saving 80C">Tax Saving 80C</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 cursor-pointer">
+          <div>
+            <p class="text-xs font-bold text-slate-800">Enable UPI Auto-Debit Mandate</p>
+            <p class="text-[11px] text-slate-500">Include this bucket in automated salary-day sweeps</p>
+          </div>
+          <input type="checkbox" id="goal-autosave" checked class="w-4 h-4 accent-brand-700 rounded" />
+        </label>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3">
+          <button type="button" onclick="closeGoalModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm">
+            Save Goal Bucket
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: RECORD TRANSACTION / DEPOSIT MONEY
+       ===================================================================== -->
+  <div id="transaction-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-display text-lg font-bold text-slate-900">Record INR Transaction</h3>
+        <button onclick="closeTransactionModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="transaction-form" onsubmit="saveTransactionForm(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Transaction Type</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="tx-type" value="Deposit" checked onchange="toggleTransferTarget()" class="peer sr-only" />
+              <div class="text-center py-2.5 rounded-xl border border-slate-200 text-xs font-semibold peer-checked:bg-brand-700 peer-checked:text-white peer-checked:border-brand-700 transition-all">
+                Deposit (+)
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="tx-type" value="Withdrawal" onchange="toggleTransferTarget()" class="peer sr-only" />
+              <div class="text-center py-2.5 rounded-xl border border-slate-200 text-xs font-semibold peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 transition-all">
+                Withdraw (-)
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="tx-type" value="Transfer" onchange="toggleTransferTarget()" class="peer sr-only" />
+              <div class="text-center py-2.5 rounded-xl border border-slate-200 text-xs font-semibold peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 transition-all">
+                Transfer
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label id="tx-source-label" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Target Savings Bucket</label>
+          <select id="tx-goal-select" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"></select>
+        </div>
+
+        <div id="tx-transfer-dest-group" class="hidden">
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Destination Savings Bucket</label>
+          <select id="tx-dest-goal-select" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Amount (₹)</label>
+            <input type="number" id="tx-amount" required min="1" step="any" placeholder="15000" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Payment Mode</label>
+            <select id="tx-mode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+              <option value="UPI">UPI / UPI AutoPay</option>
+              <option value="NEFT">NEFT</option>
+              <option value="IMPS">IMPS</option>
+              <option value="Auto-Sweep">Auto-Sweep</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Date</label>
+            <input type="date" id="tx-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Remarks / Narration</label>
+            <input type="text" id="tx-note" required placeholder="e.g., HDFC UPI Top-Up" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3">
+          <button type="button" onclick="closeTransactionModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm">
+            Confirm Entry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT: STATE MANAGEMENT, CHARTS & UI CONTROLLERS
+       ===================================================================== -->
+  <script>
+    /**
+     * Storage Keys & Indian Category Visual Metadata
+     */
+    const STORAGE_KEY = 'nidhivault_india_sms_v1';
+
+    const CATEGORY_META = {
+      'Emergency':      { icon: 'shield', bg: 'bg-emerald-50', text: 'text-emerald-700', bar: 'bg-emerald-600', hex: '#059669' },
+      'Home':           { icon: 'home', bg: 'bg-violet-50', text: 'text-violet-700', bar: 'bg-violet-600', hex: '#7c3aed' },
+      'Travel':         { icon: 'plane', bg: 'bg-sky-50', text: 'text-sky-700', bar: 'bg-sky-600', hex: '#0284c7' },
+      'Education':      { icon: 'graduation-cap', bg: 'bg-amber-50', text: 'text-amber-700', bar: 'bg-amber-500', hex: '#d97706' },
+      'Vehicle':        { icon: 'car', bg: 'bg-rose-50', text: 'text-rose-700', bar: 'bg-rose-600', hex: '#e11d48' },
+      'Tax Saving 80C': { icon: 'landmark', bg: 'bg-teal-50', text: 'text-teal-700', bar: 'bg-teal-600', hex: '#0d9488' }
+    };
+
+    /**
+     * Default Pre-Populated Indian Demo Dataset (Aarav Sharma, INR ₹)
+     */
+    function getDefaultState() {
+      return {
+        isAuthenticated: false,
+        activePage: 'dashboard',
+        user: {
+          name: 'Aarav Sharma',
+          email: 'aarav.sharma@nidhivault.in',
+          phone: '+91 98765 43210',
+          city: 'Bengaluru',
+          bank: 'HDFC Bank •••• 4821',
+          monthlyIncome: 145000,
+          prefMilestones: true,
+          prefDigest: true
+        },
+        goals: [
+          {
+            id: 'goal-1',
+            title: 'Emergency Corpus',
+            targetAmount: 300000,
+            currentAmount: 245000,
+            deadline: '2027-03-31',
+            category: 'Emergency',
+            autoSave: true
+          },
+          {
+            id: 'goal-2',
+            title: 'Bengaluru Home Downpayment',
+            targetAmount: 1500000,
+            currentAmount: 680000,
+            deadline: '2028-10-31',
+            category: 'Home',
+            autoSave: true
+          },
+          {
+            id: 'goal-3',
+            title: 'Diwali & Family Travel',
+            targetAmount: 120000,
+            currentAmount: 96000,
+            deadline: '2027-10-15',
+            category: 'Travel',
+            autoSave: true
+          },
+          {
+            id: 'goal-4',
+            title: 'Child Education Fund (Sukanya/PPF)',
+            targetAmount: 1000000,
+            currentAmount: 340000,
+            deadline: '2032-06-01',
+            category: 'Education',
+            autoSave: true
+          },
+          {
+            id: 'goal-5',
+            title: 'New SUV / Tata Nexon EV',
+            targetAmount: 600000,
+            currentAmount: 215000,
+            deadline: '2028-01-15',
+            category: 'Vehicle',
+            autoSave: false
+          },
+          {
+            id: 'goal-6',
+            title: 'Health & Medical Buffer (80C/80D)',
+            targetAmount: 200000,
+            currentAmount: 155000,
+            deadline: '2027-03-31',
+            category: 'Tax Saving 80C',
+            autoSave: true
+          }
+        ],
+        transactions: [
+          { id: 'tx-501', date: '2026-11-12', note: 'HDFC Salary Day 30% Auto-Sweep', goalId: 'goal-2', mode: 'Auto-Sweep', type: 'Deposit', amount: 30000 },
+          { id: 'tx-502', date: '2026-11-08', note: 'PPF & SBI FD Quarterly Interest Credit', goalId: 'goal-4', mode: 'NEFT', type: 'Deposit', amount: 14250 },
+          { id: 'tx-503', date: '2026-11-05', note: 'Zerodha Coin Nifty 50 & 80C ELSS SIP', goalId: 'goal-6', mode: 'UPI', type: 'Deposit', amount: 12500 },
+          { id: 'tx-504', date: '2026-11-02', note: 'UPI Round-Up Weekly Sweep (okhdfcbank)', goalId: 'goal-3', mode: 'UPI', type: 'Deposit', amount: 2450 },
+          { id: 'tx-505', date: '2026-10-28', note: 'IndiGo & Coorg Homestay Advance Booking', goalId: 'goal-3', mode: 'UPI', type: 'Withdrawal', amount: 18500 },
+          { id: 'tx-506', date: '2026-10-18', note: 'Diwali Performance Bonus Transfer', goalId: 'goal-1', mode: 'IMPS', type: 'Deposit', amount: 45000 },
+          { id: 'tx-507', date: '2026-10-05', note: 'Surplus Rebalance to Home Downpayment', goalId: 'goal-2', mode: 'NEFT', type: 'Transfer', amount: 25000 }
+        ],
+        rules: [
+          {
+            id: 'rule-1',
+            title: 'Salary Day 30% Auto-Sweep',
+            description: 'Sweeps ₹15,000 on the 1st of every month from HDFC Bank •••• 4821 into active goals.',
+            amount: 15000,
+            enabled: true,
+            icon: 'calendar-check'
+          },
+          {
+            id: 'rule-2',
+            title: 'UPI Round-Up to Nearest ₹100',
+            description: 'Rounds every GPay / PhonePe / BHIM merchant scan to the next ₹100.',
+            amount: 1850,
+            enabled: true,
+            icon: 'qr-code'
+          },
+          {
+            id: 'rule-3',
+            title: 'Weekend Spend Limit Transfer',
+            description: 'Saves ₹2,500 every Monday if weekend dining & shopping stays below ₹4,000.',
+            amount: 2500,
+            enabled: true,
+            icon: 'wallet'
+          },
+          {
+            id: 'rule-4',
+            title: '80C Tax Saver Monthly SIP',
+            description: 'Automates ₹12,500/month toward Section 80C PPF & ELSS tax deduction limit.',
+            amount: 12500,
+            enabled: false,
+            icon: 'landmark'
+          }
+        ],
+        annualYieldEarned: 86450
+      };
+    }
+
+    // Global State & Chart References
+    let appState = loadState();
+    let trendChartInstance = null;
+    let allocationChartInstance = null;
+    let projectionChartInstance = null;
+    let currentAuthMode = 'login';
+
+    /**
+     * Persist & Retrieve State via localStorage
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        return { ...getDefaultState(), ...JSON.parse(raw) };
+      } catch (err) {
+        console.error('Error loading NidhiVault state:', err);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Error saving NidhiVault state:', err);
+      }
+    }
+
+    /**
+     * Indian Rupee Formatter (en-IN) + Lakhs/Crores Helper
+     */
+    function formatINR(amount, decimals = 0) {
+      const num = Number(amount) || 0;
+      return '₹' + num.toLocaleString('en-IN', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function formatIndianUnit(amount) {
+      const num = Number(amount) || 0;
+      if (num >= 10000000) {
+        return `₹${(num / 10000000).toFixed(2)} Cr`;
+      } else if (num >= 100000) {
+        return `₹${(num / 100000).toFixed(2)} Lakhs`;
+      } else if (num >= 1000) {
+        return `₹${(num / 1000).toFixed(1)}k`;
+      }
+      return formatINR(num);
+    }
+
+    /**
+     * Toast Notification System
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'bg-slate-900 text-white border-brand-500',
+        error: 'bg-rose-950 text-white border-rose-500',
+        info: 'bg-slate-800 text-white border-amber-400'
+      };
+
+      const icons = {
+        success: 'check-circle-2',
+        error: 'alert-circle',
+        info: 'info'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border-l-4 ${styles[type] || styles.success} transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <i data-lucide="${icons[type] || 'check-circle-2'}" class="w-5 h-5 text-amber-400 shrink-0"></i>
+        <p class="text-xs sm:text-sm font-medium leading-snug">${message}</p>
+      `;
+
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    /**
+     * ===================================================================
+     * AUTHENTICATION CONTROLLERS
+     * ===================================================================
+     */
+    function switchAuthMode(mode) {
+      currentAuthMode = mode;
+      const loginTab = document.getElementById('tab-login');
+      const regTab = document.getElementById('tab-register');
+      const nameGroup = document.getElementById('register-name-group');
+      const phoneGroup = document.getElementById('register-phone-group');
+      const cityGroup = document.getElementById('register-city-group');
+      const heading = document.getElementById('auth-heading');
+      const subtext = document.getElementById('auth-subtext');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (mode === 'login') {
+        loginTab.className = 'flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all';
+        regTab.className = 'flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+        nameGroup.classList.add('hidden');
+        phoneGroup.classList.add('hidden');
+        cityGroup.classList.add('hidden');
+        heading.textContent = 'Namaste, welcome back';
+        subtext.textContent = 'Sign in to manage your NidhiVault buckets and SIP goals.';
+        submitBtn.innerHTML = `<span>Sign In to NidhiVault</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+      } else {
+        regTab.className = 'flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all';
+        loginTab.className = 'flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+        nameGroup.classList.remove('hidden');
+        phoneGroup.classList.remove('hidden');
+        cityGroup.classList.remove('hidden');
+        heading.textContent = 'Open your NidhiVault account';
+        subtext.textContent = 'Start building goal-based INR buckets and automated UPI sweeps.';
+        submitBtn.innerHTML = `<span>Create Free Account</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+      }
+      lucide.createIcons();
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+
+      if (!email || password.length < 4) {
+        showToast('Please enter a valid email address and MPIN/password.', 'error');
+        return;
+      }
+
+      if (currentAuthMode === 'register') {
+        const nameInput = document.getElementById('auth-name').value.trim();
+        const phoneInput = document.getElementById('auth-phone').value.trim();
+        const cityInput = document.getElementById('auth-city').value;
+
+        appState.user.name = nameInput || 'Ananya Deshmukh';
+        appState.user.phone = phoneInput || '+91 98765 43210';
+        appState.user.city = cityInput || 'Bengaluru';
+        appState.user.email = email;
+        showToast(`Namaste ${appState.user.name}! Your NidhiVault account is ready.`);
+      } else {
+        appState.user.email = email;
+        if (!appState.user.name) appState.user.name = 'Aarav Sharma';
+        showToast(`Welcome back, ${appState.user.name}!`);
+      }
+
+      appState.isAuthenticated = true;
+      saveState();
+      renderAppShell();
+    }
+
+    function handleDemoLogin() {
+      appState.isAuthenticated = true;
+      saveState();
+      showToast('Logged in as Aarav Sharma (Bengaluru Demo Profile)');
+      renderAppShell();
+    }
+
+    function handleLogout() {
+      appState.isAuthenticated = false;
+      saveState();
+      renderAppShell();
+      showToast('Signed out of NidhiVault securely.', 'info');
+    }
+
+    /**
+     * ===================================================================
+     * NAVIGATION & SHELL RENDERING
+     * ===================================================================
+     */
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function navigateTo(pageId) {
+      appState.activePage = pageId;
+      saveState();
+
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSection = document.getElementById(`view-${pageId}`);
+      if (activeSection) activeSection.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.className = 'nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition-all bg-brand-700 text-white shadow-sm';
+        } else {
+          btn.className = 'nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-all';
+        }
+      });
+
+      const pageMeta = {
+        dashboard: ['Dashboard Overview', 'Real-time snapshot of your INR savings buckets, UPI sweeps, and FD/PPF returns'],
+        goals: ['Savings Goals & Buckets', 'Organize your corpus for home downpayment, Diwali travel, education & 80C'],
+        transactions: ['Transactions & UPI Ledger', 'Complete searchable audit trail across UPI AutoPay, NEFT & IMPS'],
+        automation: ['Auto-Rules & SIP Planner', 'Automate salary-day sweeps and calculate SIP / PPF wealth in Lakhs & Crores'],
+        reports: ['Reports & 80C Statements', 'Download official INR CSV statements and monitor Section 80C utilization'],
+        settings: ['Profile & KYC Settings', 'Manage Indian bank mandates, PAN verification status, and demo data']
+      };
+
+      const [title, subtitle] = pageMeta[pageId] || pageMeta.dashboard;
+      document.getElementById('page-title').textContent = title;
+      document.getElementById('page-subtitle').textContent = subtitle;
+
+      toggleSidebar(false);
+      refreshAllViews();
+    }
+
+    function renderAppShell() {
+      const authView = document.getElementById('auth-view');
+      const appShell = document.getElementById('app-shell');
+
+      if (!appState.isAuthenticated) {
+        authView.classList.remove('hidden');
+        appShell.classList.add('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      authView.classList.add('hidden');
+      appShell.classList.remove('hidden');
+
+      const initials = appState.user.name
+        .split(' ')
+        .map(n => n[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2);
+
+      document.getElementById('header-avatar').textContent = initials || 'AS';
+      document.getElementById('header-user-name').textContent = appState.user.name;
+      document.getElementById('header-user-tier').textContent = `${appState.user.city} • KYC Verified`;
+
+      // Populate Settings Fields
+      document.getElementById('settings-name').value = appState.user.name;
+      document.getElementById('settings-email').value = appState.user.email;
+      document.getElementById('settings-phone').value = appState.user.phone || '+91 98765 43210';
+      document.getElementById('settings-city').value = appState.user.city || 'Bengaluru';
+      document.getElementById('settings-bank').value = appState.user.bank || 'HDFC Bank •••• 4821';
+      document.getElementById('settings-income').value = appState.user.monthlyIncome || 145000;
+      document.getElementById('pref-milestones').checked = appState.user.prefMilestones;
+      document.getElementById('pref-digest').checked = appState.user.prefDigest;
+      document.getElementById('planner-income-input').value = appState.user.monthlyIncome || 145000;
+
+      navigateTo(appState.activePage || 'dashboard');
+    }
+
+    /**
+     * ===================================================================
+     * CORE METRICS & DASHBOARD RENDERING
+     * ===================================================================
+     */
+    function computeMetrics() {
+      const totalSaved = appState.goals.reduce((sum, g) => sum + Number(g.currentAmount || 0), 0);
+      const totalTarget = appState.goals.reduce((sum, g) => sum + Number(g.targetAmount || 0), 0);
+      const overallPct = totalTarget > 0 ? Math.min(100, Math.round((totalSaved / totalTarget) * 100)) : 0;
+
+      const monthlyIncome = Number(appState.user.monthlyIncome) || 145000;
+      const recentDeposits = appState.transactions
+        .filter(t => t.type === 'Deposit')
+        .slice(0, 4)
+        .reduce((sum, t) => sum + Number(t.amount), 0);
+
+      const savingsRate = monthlyIncome > 0 ? Math.min(85, ((recentDeposits / monthlyIncome) * 100)).toFixed(1) : '38.2';
+
+      return {
+        totalSaved,
+        totalTarget,
+        overallPct,
+        recentDeposits,
+        monthlyIncome,
+        savingsRate,
+        annualYield: appState.annualYieldEarned || 86450
+      };
+    }
+
+    function refreshAllViews() {
+      const metrics = computeMetrics();
+
+      // Update Sidebar & KPIs
+      document.getElementById('sidebar-total-balance').textContent = formatINR(metrics.totalSaved);
+      document.getElementById('sidebar-lakh-badge').textContent = formatIndianUnit(metrics.totalSaved);
+
+      document.getElementById('kpi-total-savings').textContent = formatINR(metrics.totalSaved);
+      document.getElementById('kpi-lakh-subtext').textContent = formatIndianUnit(metrics.totalSaved);
+
+      document.getElementById('kpi-savings-rate').textContent = `${metrics.savingsRate}%`;
+      document.getElementById('kpi-monthly-saved-amt').textContent = formatINR(metrics.recentDeposits);
+
+      document.getElementById('kpi-active-goals').textContent = `${appState.goals.length} Buckets`;
+      document.getElementById('kpi-overall-progress').textContent = `${metrics.overallPct}%`;
+
+      document.getElementById('kpi-interest-earned').textContent = formatINR(metrics.annualYield);
+
+      // Render Subsections
+      renderDashboardGoals();
+      renderDashboardRecentTx();
+      renderDashboardCharts();
+      renderGoalsPage(metrics);
+      populateGoalDropdowns();
+      renderTransactionsTable();
+      renderAutomationRules();
+      updateBudgetPlanner();
+      updateProjectionSimulator();
+      renderReportsPage();
+
+      lucide.createIcons();
+    }
+
+    function renderDashboardGoals() {
+      const container = document.getElementById('dashboard-goals-list');
+      if (!appState.goals.length) {
+        container.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">No savings goals yet. Create your first INR bucket!</p>`;
+        return;
+      }
+
+      container.innerHTML = appState.goals.slice(0, 4).map(goal => {
+        const meta = CATEGORY_META[goal.category] || CATEGORY_META['Emergency'];
+        const pct = Math.min(100, Math.round((goal.currentAmount / goal.targetAmount) * 100));
+
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50/90 border border-slate-100 hover:border-slate-200 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg ${meta.bg} ${meta.text} flex items-center justify-center shrink-0">
+                  <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
+                </div>
+                <div class="truncate">
+                  <p class="text-xs font-bold text-slate-900 truncate">${goal.title}</p>
+                  <p class="text-[11px] text-slate-500">${formatINR(goal.currentAmount)} of ${formatINR(goal.targetAmount)}</p>
+                </div>
+              </div>
+              <button onclick="openTransactionModal('Deposit', '${goal.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-50 text-brand-700 border border-slate-200 text-[11px] font-semibold shrink-0 transition-all">
+                + Add Funds
+              </button>
+            </div>
+            <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+              <div class="h-full ${meta.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDashboardRecentTx() {
+      const tbody = document.getElementById('dashboard-recent-tx');
+      const goalMap = Object.fromEntries(appState.goals.map(g => [g.id, g.title]));
+
+      tbody.innerHTML = appState.transactions.slice(0, 5).map(tx => {
+        const isPositive = tx.type === 'Deposit';
+        const isTransfer = tx.type === 'Transfer';
+        const amountClass = isPositive ? 'text-emerald-700' : (isTransfer ? 'text-sky-700' : 'text-rose-600');
+        const prefix = isPositive ? '+' : (isTransfer ? '⇄ ' : '-');
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-3 pr-3">
+              <p class="text-xs font-semibold text-slate-900">${tx.note}</p>
+              <p class="text-[11px] text-slate-400">${goalMap[tx.goalId] || 'NidhiVault Corpus'}</p>
+            </td>
+            <td class="py-3 pr-3">
+              <span class="inline-flex px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-semibold">${tx.mode || 'UPI'}</span>
+            </td>
+            <td class="py-3 pr-3 text-xs text-slate-500 whitespace-nowrap">${tx.date}</td>
+            <td class="py-3 text-right text-xs font-bold ${amountClass} whitespace-nowrap">
+              ${prefix}${formatINR(tx.amount)}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ===================================================================
+     * CHART.JS VISUALIZATIONS (INR ₹)
+     * ===================================================================
+     */
+    function renderDashboardCharts() {
+      // 1. Monthly Savings vs Expenses (Apr to Nov)
+      const trendCanvas = document.getElementById('savingsTrendChart');
+      if (trendCanvas) {
+        if (trendChartInstance) trendChartInstance.destroy();
+
+        trendChartInstance = new Chart(trendCanvas, {
+          type: 'bar',
+          data: {
+            labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+            datasets: [
+              {
+                label: 'Net Savings (₹)',
+                data: [48000, 51500, 49000, 54000, 52500, 58000, 62000, 59200],
+                backgroundColor: '#047857',
+                borderRadius: 7,
+                barPercentage: 0.55
+              },
+              {
+                label: 'Household Expenses (₹)',
+                data: [82000, 79500, 84000, 78000, 81000, 76500, 89000, 74500],
+                backgroundColor: '#cbd5e1',
+                borderRadius: 7,
+                barPercentage: 0.55
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ₹${ctx.parsed.y.toLocaleString('en-IN')}`
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 } } },
+              y: {
+                border: { display: false },
+                grid: { color: '#f1f5f9' },
+                ticks: {
+                  font: { family: 'Inter', size: 11 },
+                  callback: val => `₹${(val / 1000).toFixed(0)}k`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // 2. Savings Bucket Allocation Doughnut Chart
+      const allocCanvas = document.getElementById('allocationChart');
+      const legendEl = document.getElementById('allocation-legend');
+      if (allocCanvas && legendEl) {
+        if (allocationChartInstance) allocationChartInstance.destroy();
+
+        const labels = appState.goals.map(g => g.title);
+        const values = appState.goals.map(g => Number(g.currentAmount));
+        const colors = appState.goals.map(g => (CATEGORY_META[g.category] || CATEGORY_META['Emergency']).hex);
+        const total = values.reduce((a, b) => a + b, 0) || 1;
+
+        allocationChartInstance = new Chart(allocCanvas, {
+          type: 'doughnut',
+          data: {
+            labels,
+            datasets: [{
+              data: values,
+              backgroundColor: colors,
+              borderWidth: 3,
+              borderColor: '#ffffff',
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.label}: ₹${ctx.parsed.toLocaleString('en-IN')}`
+                }
+              }
+            }
+          }
+        });
+
+        legendEl.innerHTML = appState.goals.map((g, i) => {
+          const pct = Math.round((values[i] / total) * 100);
+          return `
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 truncate pr-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${colors[i]}"></span>
+                <span class="text-slate-600 truncate">${g.title}</span>
+              </div>
+              <span class="font-bold text-slate-900 shrink-0">${pct}%</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    /**
+     * ===================================================================
+     * SAVINGS GOALS & BUCKETS MANAGEMENT
+     * ===================================================================
+     */
+    function renderGoalsPage(metrics) {
+      document.getElementById('goals-summary-saved').textContent = `${formatINR(metrics.totalSaved)} (${formatIndianUnit(metrics.totalSaved)})`;
+      document.getElementById('goals-summary-target').textContent = `${formatINR(metrics.totalTarget)} (${formatIndianUnit(metrics.totalTarget)})`;
+      const remaining = Math.max(0, metrics.totalTarget - metrics.totalSaved);
+      document.getElementById('goals-summary-remaining').textContent = formatINR(remaining);
+
+      const grid = document.getElementById('goals-grid');
+      if (!appState.goals.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-12 border border-slate-200 text-center">
+            <i data-lucide="target" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+            <h3 class="text-base font-bold text-slate-900">No Savings Buckets Created</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Create dedicated goals for your Emergency Corpus, Home Downpayment, or 80C Tax Savings.</p>
+            <button onclick="openGoalModal()" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white text-xs font-semibold">Create First Goal</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = appState.goals.map(goal => {
+        const meta = CATEGORY_META[goal.category] || CATEGORY_META['Emergency'];
+        const pct = Math.min(100, Math.round((goal.currentAmount / goal.targetAmount) * 100));
+        const isCompleted = goal.currentAmount >= goal.targetAmount;
+
+        return `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl ${meta.bg} ${meta.text} flex items-center justify-center shrink-0">
+                    <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${meta.bg} ${meta.text} mb-1">
+                      ${goal.category}
+                    </span>
+                    <h3 class="font-display text-base font-bold text-slate-900 leading-snug">${goal.title}</h3>
+                  </div>
+                </div>
+
+                <!-- Edit / Delete Actions -->
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="openGoalModal('${goal.id}')" title="Edit Goal" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="deleteGoal('${goal.id}')" title="Delete Goal" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-400 flex items-center gap-1 mb-4">
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Target Date: ${goal.deadline}
+              </p>
+
+              <!-- Progress Stats -->
+              <div class="flex items-baseline justify-between mb-2">
+                <div>
+                  <span class="font-display text-xl font-extrabold text-slate-900">${formatINR(goal.currentAmount)}</span>
+                  <span class="text-xs text-slate-400"> / ${formatINR(goal.targetAmount)}</span>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isCompleted ? 'bg-emerald-100 text-emerald-800' : `${meta.bg} ${meta.text}`}">
+                  ${isCompleted ? 'Goal Achieved!' : `${pct}%`}
+                </span>
+              </div>
+
+              <!-- Visual Progress Bar -->
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-4">
+                <div class="h-full ${meta.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium ${goal.autoSave ? 'text-brand-700' : 'text-slate-400'}">
+                <i data-lucide="${goal.autoSave ? 'refresh-cw' : 'pause-circle'}" class="w-3.5 h-3.5"></i>
+                ${goal.autoSave ? 'UPI Auto-Debit ON' : 'Manual Top-Up'}
+              </span>
+
+              <button onclick="openTransactionModal('Deposit', '${goal.id}')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-brand-700 text-white text-xs font-semibold transition-all flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Deposit Money</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openGoalModal(goalId = null) {
+      const modal = document.getElementById('goal-modal');
+      const titleEl = document.getElementById('goal-modal-title');
+      const form = document.getElementById('goal-form');
+      form.reset();
+
+      if (goalId) {
+        const goal = appState.goals.find(g => g.id === goalId);
+        if (!goal) return;
+        titleEl.textContent = 'Edit Savings Goal';
+        document.getElementById('goal-id').value = goal.id;
+        document.getElementById('goal-title').value = goal.title;
+        document.getElementById('goal-target').value = goal.targetAmount;
+        document.getElementById('goal-current').value = goal.currentAmount;
+        document.getElementById('goal-deadline').value = goal.deadline;
+        document.getElementById('goal-category').value = goal.category;
+        document.getElementById('goal-autosave').checked = goal.autoSave;
+      } else {
+        titleEl.textContent = 'Create New Savings Goal';
+        document.getElementById('goal-id').value = '';
+        const nextYear = new Date();
+        nextYear.setFullYear(nextYear.getFullYear() + 1);
+        document.getElementById('goal-deadline').value = nextYear.toISOString().split('T')[0];
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeGoalModal() {
+      const modal = document.getElementById('goal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveGoalForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('goal-id').value;
+      const title = document.getElementById('goal-title').value.trim();
+      const targetAmount = parseFloat(document.getElementById('goal-target').value);
+      const currentAmount = parseFloat(document.getElementById('goal-current').value);
+      const deadline = document.getElementById('goal-deadline').value;
+      const category = document.getElementById('goal-category').value;
+      const autoSave = document.getElementById('goal-autosave').checked;
+
+      if (id) {
+        const idx = appState.goals.findIndex(g => g.id === id);
+        if (idx !== -1) {
+          appState.goals[idx] = { ...appState.goals[idx], title, targetAmount, currentAmount, deadline, category, autoSave };
+          showToast(`Updated "${title}" goal bucket.`);
+        }
+      } else {
+        const newGoal = {
+          id: 'goal-' + Date.now(),
+          title,
+          targetAmount,
+          currentAmount,
+          deadline,
+          category,
+          autoSave
+        };
+        appState.goals.push(newGoal);
+        if (currentAmount > 0) {
+          appState.transactions.unshift({
+            id: 'tx-' + Date.now(),
+            date: new Date().toISOString().split('T')[0],
+            note: `Opening Corpus Deposit — ${title}`,
+            goalId: newGoal.id,
+            mode: 'UPI',
+            type: 'Deposit',
+            amount: currentAmount
+          });
+        }
+        showToast(`Created goal "${title}" (${formatINR(targetAmount)})!`);
+      }
+
+      saveState();
+      closeGoalModal();
+      refreshAllViews();
+    }
+
+    function deleteGoal(goalId) {
+      if (appState.goals.length <= 1) {
+        showToast('At least one active savings goal is required.', 'error');
+        return;
+      }
+      const goal = appState.goals.find(g => g.id === goalId);
+      appState.goals = appState.goals.filter(g => g.id !== goalId);
+      saveState();
+      refreshAllViews();
+      showToast(`Deleted "${goal ? goal.title : 'Goal'}" bucket.`, 'info');
+    }
+
+    /**
+     * ===================================================================
+     * TRANSACTIONS & UPI LEDGER CONTROLLERS
+     * ===================================================================
+     */
+    function populateGoalDropdowns() {
+      const optionsHTML = appState.goals.map(g => `<option value="${g.id}">${g.title} (${formatINR(g.currentAmount)})</option>`).join('');
+
+      const filterSelect = document.getElementById('tx-filter-goal');
+      const currentFilter = filterSelect.value;
+      filterSelect.innerHTML = `<option value="ALL">All Savings Buckets</option>` + optionsHTML;
+      if (currentFilter) filterSelect.value = currentFilter;
+
+      document.getElementById('tx-goal-select').innerHTML = optionsHTML;
+      document.getElementById('tx-dest-goal-select').innerHTML = optionsHTML;
+    }
+
+    function openTransactionModal(defaultType = 'Deposit', preselectedGoalId = null) {
+      populateGoalDropdowns();
+      const modal = document.getElementById('transaction-modal');
+      document.getElementById('transaction-form').reset();
+
+      const radios = document.querySelectorAll('input[name="tx-type"]');
+      radios.forEach(r => { r.checked = (r.value === defaultType); });
+      toggleTransferTarget();
+
+      if (preselectedGoalId) {
+        document.getElementById('tx-goal-select').value = preselectedGoalId;
+      }
+
+      document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeTransactionModal() {
+      const modal = document.getElementById('transaction-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleTransferTarget() {
+      const selectedType = document.querySelector('input[name="tx-type"]:checked').value;
+      const destGroup = document.getElementById('tx-transfer-dest-group');
+      const sourceLabel = document.getElementById('tx-source-label');
+
+      if (selectedType === 'Transfer') {
+        destGroup.classList.remove('hidden');
+        sourceLabel.textContent = 'From Source Bucket';
+      } else {
+        destGroup.classList.add('hidden');
+        sourceLabel.textContent = 'Target Savings Bucket';
+      }
+    }
+
+    function saveTransactionForm(e) {
+      e.preventDefault();
+      const type = document.querySelector('input[name="tx-type"]:checked').value;
+      const goalId = document.getElementById('tx-goal-select').value;
+      const destGoalId = document.getElementById('tx-dest-goal-select').value;
+      const amount = parseFloat(document.getElementById('tx-amount').value);
+      const mode = document.getElementById('tx-mode').value;
+      const date = document.getElementById('tx-date').value;
+      const note = document.getElementById('tx-note').value.trim();
+
+      const goal = appState.goals.find(g => g.id === goalId);
+      if (!goal || isNaN(amount) || amount <= 0) {
+        showToast('Please enter a valid INR amount and savings bucket.', 'error');
+        return;
+      }
+
+      if (type === 'Deposit') {
+        goal.currentAmount += amount;
+        appState.transactions.unshift({
+          id: 'tx-' + Date.now(),
+          date,
+          note,
+          goalId,
+          mode,
+          type: 'Deposit',
+          amount
+        });
+        showToast(`Deposited ${formatINR(amount)} via ${mode} into ${goal.title}!`);
+      } else if (type === 'Withdrawal') {
+        if (amount > goal.currentAmount) {
+          showToast(`Insufficient balance in ${goal.title} (${formatINR(goal.currentAmount)} available).`, 'error');
+          return;
+        }
+        goal.currentAmount -= amount;
+        appState.transactions.unshift({
+          id: 'tx-' + Date.now(),
+          date,
+          note,
+          goalId,
+          mode,
+          type: 'Withdrawal',
+          amount
+        });
+        showToast(`Withdrew ${formatINR(amount)} from ${goal.title}.`, 'info');
+      } else if (type === 'Transfer') {
+        if (goalId === destGoalId) {
+          showToast('Source and destination buckets must be different.', 'error');
+          return;
+        }
+        if (amount > goal.currentAmount) {
+          showToast(`Insufficient balance in ${goal.title} to transfer.`, 'error');
+          return;
+        }
+        const destGoal = appState.goals.find(g => g.id === destGoalId);
+        goal.currentAmount -= amount;
+        destGoal.currentAmount += amount;
+
+        appState.transactions.unshift({
+          id: 'tx-' + Date.now(),
+          date,
+          note: `${note} (To ${destGoal.title})`,
+          goalId,
+          mode,
+          type: 'Transfer',
+          amount
+        });
+        showToast(`Transferred ${formatINR(amount)} to ${destGoal.title}!`);
+      }
+
+      saveState();
+      closeTransactionModal();
+      refreshAllViews();
+    }
+
+    function renderTransactionsTable() {
+      const tbody = document.getElementById('full-transactions-tbody');
+      const emptyState = document.getElementById('tx-empty-state');
+
+      const searchQ = (document.getElementById('tx-search').value || '').toLowerCase();
+      const typeFilter = document.getElementById('tx-filter-type').value;
+      const goalFilter = document.getElementById('tx-filter-goal').value;
+      const modeFilter = document.getElementById('tx-filter-mode').value;
+
+      const goalMap = Object.fromEntries(appState.goals.map(g => [g.id, g.title]));
+
+      const filtered = appState.transactions.filter(tx => {
+        const matchesSearch = tx.note.toLowerCase().includes(searchQ) || (goalMap[tx.goalId] || '').toLowerCase().includes(searchQ);
+        const matchesType = typeFilter === 'ALL' || tx.type === typeFilter;
+        const matchesGoal = goalFilter === 'ALL' || tx.goalId === goalFilter;
+        const matchesMode = modeFilter === 'ALL' || (tx.mode || 'UPI') === modeFilter;
+        return matchesSearch && matchesType && matchesGoal && matchesMode;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tbody.innerHTML = filtered.map(tx => {
+        const isPositive = tx.type === 'Deposit';
+        const isTransfer = tx.type === 'Transfer';
+        const amountClass = isPositive ? 'text-emerald-700' : (isTransfer ? 'text-sky-700' : 'text-rose-600');
+        const prefix = isPositive ? '+' : (isTransfer ? '⇄ ' : '-');
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition-colors">
+            <td class="py-3.5 px-6 text-xs text-slate-500 whitespace-nowrap font-medium">${tx.date}</td>
+            <td class="py-3.5 px-6 text-xs sm:text-sm font-semibold text-slate-900">${tx.note}</td>
+            <td class="py-3.5 px-6 text-xs text-slate-600">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-medium">${goalMap[tx.goalId] || 'NidhiVault Corpus'}</span>
+            </td>
+            <td class="py-3.5 px-6">
+              <span class="inline-flex px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200/70 text-xs font-semibold">
+                ${tx.mode || 'UPI'}
+              </span>
+            </td>
+            <td class="py-3.5 px-6">
+              <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                isPositive ? 'bg-emerald-50 text-emerald-700' : (isTransfer ? 'bg-sky-50 text-sky-700' : 'bg-rose-50 text-rose-700')
+              }">${tx.type}</span>
+            </td>
+            <td class="py-3.5 px-6 text-right text-xs sm:text-sm font-bold ${amountClass} whitespace-nowrap">
+              ${prefix}${formatINR(tx.amount)}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ===================================================================
+     * SMART AUTO-SAVE RULES, 50/30/20 SALARY ALLOCATOR & SIP CALCULATOR
+     * ===================================================================
+     */
+    function renderAutomationRules() {
+      const container = document.getElementById('automation-rules-list');
+      container.innerHTML = appState.rules.map(rule => `
+        <div class="p-3.5 rounded-2xl border ${rule.enabled ? 'bg-brand-50/50 border-brand-200' : 'bg-slate-50 border-slate-200/70'} transition-all">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl ${rule.enabled ? 'bg-brand-700 text-white' : 'bg-slate-200 text-slate-500'} flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="${rule.icon}" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <p class="text-xs sm:text-sm font-bold text-slate-900">${rule.title}</p>
+                  <span class="text-[11px] font-bold text-brand-800 bg-brand-100 px-2 py-0.5 rounded-full">+${formatINR(rule.amount)}</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">${rule.description}</p>
+                <button type="button" onclick="runSingleRule('${rule.id}')" class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand-700 hover:text-brand-900">
+                  <i data-lucide="zap" class="w-3 h-3 text-amber-500"></i> Run Rule Now
+                </button>
+              </div>
+            </div>
+
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" ${rule.enabled ? 'checked' : ''} onchange="toggleRule('${rule.id}')" class="sr-only peer" />
+              <div class="w-10 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-700"></div>
+            </label>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleRule(ruleId) {
+      const rule = appState.rules.find(r => r.id === ruleId);
+      if (rule) {
+        rule.enabled = !rule.enabled;
+        saveState();
+        renderAutomationRules();
+        lucide.createIcons();
+        showToast(`${rule.title} ${rule.enabled ? 'enabled' : 'paused'}.`, 'info');
+      }
+    }
+
+    function runSingleRule(ruleId) {
+      const rule = appState.rules.find(r => r.id === ruleId);
+      if (!rule) return;
+      const targetGoal = appState.goals.find(g => g.autoSave) || appState.goals[0];
+      if (!targetGoal) return;
+
+      targetGoal.currentAmount += Number(rule.amount);
+      appState.transactions.unshift({
+        id: 'tx-' + Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        note: `Auto-Rule Trigger: ${rule.title}`,
+        goalId: targetGoal.id,
+        mode: 'Auto-Sweep',
+        type: 'Deposit',
+        amount: Number(rule.amount)
+      });
+
+      saveState();
+      refreshAllViews();
+      showToast(`Executed "${rule.title}" (+${formatINR(rule.amount)}) into ${targetGoal.title}!`);
+    }
+
+    function executeAutomatedRulesNow() {
+      const activeRules = appState.rules.filter(r => r.enabled);
+      if (!activeRules.length) {
+        showToast('Enable at least one auto-save rule first.', 'error');
+        return;
+      }
+
+      const targetGoal = appState.goals.find(g => g.autoSave) || appState.goals[0];
+      if (!targetGoal) return;
+
+      const totalSweep = activeRules.reduce((sum, r) => sum + Number(r.amount), 0);
+      targetGoal.currentAmount += totalSweep;
+
+      appState.transactions.unshift({
+        id: 'tx-' + Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        note: `Combined Auto-Save Sweep (${activeRules.length} rules)`,
+        goalId: targetGoal.id,
+        mode: 'Auto-Sweep',
+        type: 'Deposit',
+        amount: totalSweep
+      });
+
+      saveState();
+      refreshAllViews();
+      showToast(`Swept ${formatINR(totalSweep)} into ${targetGoal.title}!`);
+    }
+
+    function updateBudgetPlanner() {
+      const income = parseFloat(document.getElementById('planner-income-input').value) || 0;
+      document.getElementById('planner-needs').textContent = formatINR(income * 0.50);
+      document.getElementById('planner-wants').textContent = formatINR(income * 0.30);
+      document.getElementById('planner-savings').textContent = formatINR(income * 0.20);
+    }
+
+    function applySimPreset(rateVal) {
+      document.getElementById('sim-rate').value = rateVal;
+      updateProjectionSimulator();
+      showToast(`Applied ${rateVal}% annual return rate preset.`, 'info');
+    }
+
+    function updateProjectionSimulator() {
+      const initial = parseFloat(document.getElementById('sim-initial').value) || 0;
+      const monthly = parseFloat(document.getElementById('sim-monthly').value) || 0;
+      const annualRate = parseFloat(document.getElementById('sim-rate').value) || 0;
+      const years = parseInt(document.getElementById('sim-years').value, 10) || 1;
+
+      document.getElementById('sim-initial-label').textContent = formatINR(initial);
+      document.getElementById('sim-monthly-label').textContent = formatINR(monthly);
+      document.getElementById('sim-rate-label').textContent = `${annualRate.toFixed(2)}%`;
+      document.getElementById('sim-years-label').textContent = `${years} ${years === 1 ? 'Year' : 'Years'}`;
+
+      const monthlyRate = (annualRate / 100) / 12;
+      const labels = [];
+      const principalSeries = [];
+      const balanceSeries = [];
+
+      let currentBalance = initial;
+      let totalPrincipal = initial;
+
+      for (let y = 0; y <= years; y++) {
+        labels.push(`Yr ${y}`);
+        principalSeries.push(Math.round(totalPrincipal));
+        balanceSeries.push(Math.round(currentBalance));
+
+        for (let m = 0; m < 12; m++) {
+          currentBalance = (currentBalance + monthly) * (1 + monthlyRate);
+          totalPrincipal += monthly;
+        }
+      }
+
+      const finalValue = balanceSeries[balanceSeries.length - 1];
+      const finalPrincipal = principalSeries[principalSeries.length - 1];
+      const interestEarned = Math.max(0, finalValue - finalPrincipal);
+
+      document.getElementById('sim-future-value').textContent = formatINR(finalValue);
+      document.getElementById('sim-future-lakh').textContent = formatIndianUnit(finalValue);
+
+      document.getElementById('sim-total-principal').textContent = formatINR(finalPrincipal);
+      document.getElementById('sim-principal-lakh').textContent = formatIndianUnit(finalPrincipal);
+
+      document.getElementById('sim-total-interest').textContent = formatINR(interestEarned);
+      document.getElementById('sim-interest-lakh').textContent = formatIndianUnit(interestEarned);
+
+      const canvas = document.getElementById('projectionChart');
+      if (canvas) {
+        if (projectionChartInstance) projectionChartInstance.destroy();
+
+        projectionChartInstance = new Chart(canvas, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Projected Corpus (₹)',
+                data: balanceSeries,
+                borderColor: '#047857',
+                backgroundColor: 'rgba(4, 120, 87, 0.12)',
+                fill: true,
+                tension: 0.35,
+                borderWidth: 3,
+                pointRadius: 2
+              },
+              {
+                label: 'Total Principal Invested (₹)',
+                data: principalSeries,
+                borderColor: '#d97706',
+                borderDash: [5, 5],
+                fill: false,
+                tension: 0.2,
+                borderWidth: 2,
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ₹${ctx.parsed.y.toLocaleString('en-IN')} (${formatIndianUnit(ctx.parsed.y)})`
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 } } },
+              y: {
+                grid: { color: '#f1f5f9' },
+                ticks: {
+                  font: { family: 'Inter', size: 11 },
+                  callback: val => formatIndianUnit(val)
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    /**
+     * ===================================================================
+     * REPORTS, SECTION 80C & CSV EXPORT (NidhiVault_Statement_INR.csv)
+     * ===================================================================
+     */
+    function renderReportsPage() {
+      const deposits = appState.transactions
+        .filter(t => t.type === 'Deposit')
+        .reduce((sum, t) => sum + Number(t.amount), 0);
+
+      const withdrawals = appState.transactions
+        .filter(t => t.type === 'Withdrawal')
+        .reduce((sum, t) => sum + Number(t.amount), 0);
+
+      const netFlow = deposits - withdrawals;
+
+      document.getElementById('report-total-deposits').textContent = formatINR(deposits);
+      document.getElementById('report-total-withdrawals').textContent = formatINR(withdrawals);
+      document.getElementById('report-net-flow').textContent = formatINR(netFlow);
+
+      // Compute 80C eligible total capped at ₹1,50,000
+      const taxGoalsTotal = appState.goals
+        .filter(g => g.category === 'Tax Saving 80C' || g.category === 'Education')
+        .reduce((sum, g) => sum + Number(g.currentAmount), 0);
+      const sec80cUsed = Math.min(150000, taxGoalsTotal);
+      document.getElementById('report-80c-amount').textContent = formatINR(sec80cUsed);
+
+      const tbody = document.getElementById('report-buckets-tbody');
+      tbody.innerHTML = appState.goals.map(g => {
+        const pct = Math.min(100, Math.round((g.currentAmount / g.targetAmount) * 100));
+        const status = pct >= 100 ? 'Completed' : (pct >= 50 ? 'On Track' : 'Building Corpus');
+        const statusBadge = pct >= 100
+          ? 'bg-emerald-100 text-emerald-800'
+          : (pct >= 50 ? 'bg-sky-50 text-sky-700' : 'bg-amber-50 text-amber-800');
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3.5 px-4 font-semibold text-slate-900">${g.title}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-600">${g.category}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-500">${g.deadline}</td>
+            <td class="py-3.5 px-4 font-bold text-slate-900">${formatINR(g.currentAmount)}</td>
+            <td class="py-3.5 px-4 text-slate-600">${formatINR(g.targetAmount)}</td>
+            <td class="py-3.5 px-4 font-bold text-brand-700">${pct}%</td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${statusBadge}">${status}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportTransactionsCSV() {
+      const goalMap = Object.fromEntries(appState.goals.map(g => [g.id, g.title]));
+      const headers = ['Transaction ID', 'Date', 'Description', 'Savings Bucket', 'Payment Mode', 'Type', 'Amount (INR)'];
+
+      const rows = appState.transactions.map(tx => [
+        tx.id,
+        tx.date,
+        `"${tx.note.replace(/"/g, '""')}"`,
+        `"${(goalMap[tx.goalId] || 'NidhiVault Corpus').replace(/"/g, '""')}"`,
+        tx.mode || 'UPI',
+        tx.type,
+        Number(tx.amount).toFixed(2)
+      ]);
+
+      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'NidhiVault_Statement_INR.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('Downloaded NidhiVault_Statement_INR.csv!');
+    }
+
+    /**
+     * ===================================================================
+     * ACCOUNT SETTINGS & DEMO RESET
+     * ===================================================================
+     */
+    function saveUserSettings(e) {
+      e.preventDefault();
+      appState.user.name = document.getElementById('settings-name').value.trim();
+      appState.user.email = document.getElementById('settings-email').value.trim();
+      appState.user.phone = document.getElementById('settings-phone').value.trim();
+      appState.user.city = document.getElementById('settings-city').value.trim();
+      appState.user.bank = document.getElementById('settings-bank').value;
+      appState.user.monthlyIncome = parseFloat(document.getElementById('settings-income').value) || 145000;
+      appState.user.prefMilestones = document.getElementById('pref-milestones').checked;
+      appState.user.prefDigest = document.getElementById('pref-digest').checked;
+
+      saveState();
+      renderAppShell();
+      showToast('Indian profile & bank mandate settings saved!');
+    }
+
+    function resetDemoData() {
+      const fresh = getDefaultState();
+      fresh.isAuthenticated = true;
+      fresh.activePage = appState.activePage;
+      appState = fresh;
+      saveState();
+      renderAppShell();
+      showToast('Restored Aarav Sharma demo dataset in INR (₹)!', 'info');
+    }
+
+    /**
+     * Bootstrap Application on Load
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderAppShell();
+    });
+  </script>
+</body>
+</html>
